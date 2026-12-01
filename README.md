@@ -1,15 +1,26 @@
 # Checkers Engine in 4 KB of Python
 
-A checkers (English draughts / OpenSpiel rules) engine written in Python, compressed to
+A checkers (English draughts / OpenSpiel rules) engine written in Python and compressed to
 fit in 4,096 bytes, entered in the make.fun bounty *The strongest checkers engine in 4 KB of Python*.
 
-The engine talks to the competition environment at `MAKEFUN_ENV_URL` over HTTP, playing
-8x8 English draughts with forced captures, multi-jump completion, and the OpenSpiel draw rules.
+The engine talks to the competition environment at `MAKEFUN_ENV_URL` over HTTP, playing 8x8
+English draughts with forced captures, multi-jump completion, and the OpenSpiel draw rules.
 
 ## Build
 
-`main.py` is the compressed entrypoint (an LZMA stub produced by `makefun compress`).
-The readable source lives at `src/checkers.py`.
+`main.py` is the competition entrypoint: an LZMA stub produced by `makefun compress` that
+decompresses to the engine source at runtime. The readable source is bundled with the
+submission's agent transcript (see the make.fun submission requirements).
+
+## Engine
+
+- Fixed-depth alpha-beta search with an iterative-deepening node budget, a transposition
+  table, a history heuristic, capture extension (quiescence) for tactical soundness, and
+  a bitboard move generator.
+- Deterministic: the same game state always yields the same move (no unseeded randomness,
+  no time-based search).
+- Evaluation: material (men 100, kings 150) plus a positional table (advancement, centre
+  control, back-row defence, king activity).
 
 ## Rules
 
